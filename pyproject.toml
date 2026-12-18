@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coda-3d"
+version = "0.1.0"
+description = "Python port of CODA: 3D reconstruction of serially sectioned histology (Kiemen et al., Nature Methods 2022)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-image>=0.21",
+    "opencv-python-headless>=4.8",
+    "tifffile>=2023.7",
+    "imagecodecs>=2023.1",            # JPEG/JPEG 2000 pixels of .ndpi/.svs files
+    "Pillow>=10",
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+    "rich>=13",
+    "threadpoolctl>=3.1",             # one BLAS thread for SciPy's per-triangle solves (fast cell registration)
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.scripts]
+coda = "coda.cli:main"
+
+[project.entry-points."napari.manifest"]
+coda-3d = "coda.gui:napari.yaml"
+
+[project.optional-dependencies]
+deeplearning = ["torch>=2.1", "torchvision>=0.16"]
+simpleitk = ["SimpleITK>=2.3"]    # registration method = "simpleitk"
+slides = ["openslide-python>=1.3", "openslide-bin>=4.0"]   # openslide-bin: the OpenSlide library (Windows too)
+gui = ["napari[pyqt6]>=0.5", "magicgui>=0.8", "dask>=2023.1", "tomlkit>=0.12"]
+apoc = ["napari-accelerated-pixel-and-object-classification"]
+test = ["pytest>=7", "pytest-qt>=4"]
+
+[tool.setuptools.packages.find]
+include = ["coda*"]
+
+[tool.setuptools.package-data]
+"coda.gui" = ["napari.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: long-running end-to-end tests"]

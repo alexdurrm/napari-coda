@@ -1,0 +1,10 @@
+name: coda-3d
+display_name: CODA
+contributions:
+  commands:
+    - id: coda-3d.panel
+      python_name: coda.gui.panel:CodaPanel
+      title: CODA pipeline
+  widgets:
+    - command: coda-3d.panel
+      display_name: CODA pipeline
